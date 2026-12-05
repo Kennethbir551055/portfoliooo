@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenneth Birla J | Java Developer</title>
+<meta name="description" content="Portfolio of Kenneth Birla J, a Java full stack developer from Chennai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F5F9; --surface:#FFFFFF; --ink:#14213D; --muted:#51607A;
+  --line:#D5DDE8; --blue:#2455D6; --blue-dark:#1A3FA3; --sun:#F6C945;
+  --code-bg:#14213D; --code-text:#DCE6F7;
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.65;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+/* Header */
+header{position:sticky;top:0;z-index:10;background:rgba(242,245,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--display);font-weight:800;font-size:1.15rem;text-decoration:none}
+nav ul{display:flex;gap:28px;list-style:none}
+nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem}
+nav a:hover,nav a.active{color:var(--blue)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;color:var(--ink);cursor:pointer}
+
+/* Buttons */
+.btn{display:inline-block;padding:13px 24px;border-radius:10px;font-weight:500;text-decoration:none;border:2px solid var(--ink);transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
+.btn-outline{background:transparent}
+
+/* Hero */
+.hero{padding:72px 0 88px}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.02;letter-spacing:-.02em}
+.role{font-family:var(--display);font-size:1.35rem;font-weight:500;color:var(--blue);margin:16px 0 20px}
+.hero p.lead{color:var(--muted);max-width:46ch;margin-bottom:32px}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+
+/* Code card: the one memorable element */
+.code{background:var(--code-bg);color:var(--code-text);border-radius:14px;padding:22px 24px;font-family:var(--mono);font-size:.88rem;line-height:1.8;box-shadow:10px 10px 0 var(--sun);overflow-x:auto}
+.code .dots{display:flex;gap:7px;margin-bottom:14px}
+.code .dots i{width:11px;height:11px;border-radius:50%;background:#3A4B6E;display:block}
+.k{color:#8FB4FF}.t{color:#F6C945}.s{color:#9FE3B0}.c{color:#7F90B3}
+.cursor{display:inline-block;width:8px;height:1em;background:var(--sun);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* Sections */
+section{padding:72px 0}
+section.alt{background:var(--surface);border-block:1px solid var(--line)}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.4rem);letter-spacing:-.01em;margin-bottom:12px}
+.sub{color:var(--muted);max-width:60ch;margin-bottom:40px}
+.about p{max-width:68ch;margin-bottom:16px}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.skill{border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--paper)}
+.skill h3{font-family:var(--display);font-size:1.1rem;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-family:var(--mono);font-size:.8rem;background:var(--surface);border:1px solid var(--line);padding:4px 10px;border-radius:6px}
+
+/* Project + Experience */
+.project{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;border:1px solid var(--line);border-radius:16px;padding:36px;background:var(--surface)}
+.project h3,.job h3{font-family:var(--display);font-size:1.5rem;line-height:1.2;margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags span{background:var(--sun);color:var(--ink);font-size:.82rem;font-weight:500;padding:3px 12px;border-radius:99px}
+.project ul{padding-left:20px}
+.project li{margin-bottom:10px}
+.job{border-left:4px solid var(--blue);padding-left:24px;max-width:70ch}
+.job .meta{color:var(--muted);font-size:.95rem;margin-bottom:10px}
+
+/* Education */
+.timeline{display:grid;gap:0;max-width:720px}
+.edu{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.edu:last-child{border-bottom:0}
+.edu .yr{font-family:var(--mono);font-size:.9rem;color:var(--blue)}
+.edu h3{font-size:1.05rem;font-family:var(--display)}
+.edu p{color:var(--muted);font-size:.95rem}
+
+/* Contact */
+.contact-box{background:var(--ink);color:#fff;border-radius:20px;padding:48px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.contact-box h2{color:#fff}
+.contact-box p{color:#B9C5DC}
+.contact-list{list-style:none;display:grid;gap:14px}
+.contact-list a{color:#fff;text-decoration:none;border-bottom:1px solid #4A5C82}
+.contact-list a:hover{border-color:var(--sun)}
+.contact-list small{display:block;color:#93A3C2;font-size:.82rem}
+.contact-box .btn-primary{margin-top:20px}
+
+footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem}
+
+/* Responsive */
+@media (max-width:860px){
+  .hero-grid,.project,.contact-box{grid-template-columns:1fr}
+  .menu-btn{display:block}
+  nav{position:absolute;top:64px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);display:none}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:0;padding:8px 24px 16px}
+  nav li a{display:block;padding:12px 0}
+  .edu{grid-template-columns:1fr;gap:4px}
+  .project,.contact-box{padding:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cursor{animation:none}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">Kenneth Birla J</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#project">Project</a></li>
+        <li><a href="#experience">Internship</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Kenneth Birla J</h1>
+        <p class="role">Java Full Stack Developer</p>
+        <p class="lead">I build end-to-end application modules with Java, SQL and React. Recent B.Tech graduate in AI &amp; Data Science from Chennai, looking for my first developer role.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="Kenneth_Birla_Resume.pdf" download="Kenneth_Birla_Resume.pdf">Download resume</a>
+          <a class="btn btn-outline" href="#contact">Contact me</a>
+        </div>
+      </div>
+      <div class="code" aria-label="Summary written as a Java class">
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+<pre><span class="k">public class</span> <span class="t">Developer</span> {
+  <span class="k">String</span> name  = <span class="s">"Kenneth Birla J"</span>;
+  <span class="k">String</span> city  = <span class="s">"Chennai"</span>;
+  <span class="k">String</span>[] stack = {
+    <span class="s">"Java"</span>, <span class="s">"SQL"</span>, <span class="s">"React"</span>,
+    <span class="s">"JavaScript"</span>, <span class="s">"HTML"</span>, <span class="s">"CSS"</span>
+  };
+  <span class="k">boolean</span> openToWork = <span class="k">true</span>;<span class="cursor"></span>
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section class="alt about" id="about">
+    <div class="wrap">
+      <h2>About me</h2>
+      <p>I am a Computer Science graduate (AI &amp; Data Science) who wants to start a career as a software developer. I have a solid base in Java, JavaScript, SQL, HTML, CSS, React and the Software Development Life Cycle.</p>
+      <p>I like analysing requirements, writing clean and efficient code, and building working modules from the database up to the screen. I am ready to bring problem-solving and attention to detail to a team that builds reliable, scalable software.</p>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <p class="sub">The tools and practices I use to build and test applications.</p>
+      <div class="skills">
+        <div class="skill"><h3>Languages</h3><div class="chips"><span>Java</span><span>JavaScript</span><span>HTML</span><span>CSS</span></div></div>
+        <div class="skill"><h3>Front end</h3><div class="chips"><span>React</span></div></div>
+        <div class="skill"><h3>Database</h3><div class="chips"><span>DDL &amp; DML</span><span>Joins</span><span>Sub-queries</span><span>Data validation</span></div></div>
+        <div class="skill"><h3>Development</h3><div class="chips"><span>Full Stack (Java)</span><span>OOP</span><span>SDLC</span><span>Application architecture</span></div></div>
+        <div class="skill"><h3>Engineering practice</h3><div class="chips"><span>Requirement analysis</span><span>Debugging</span><span>Root cause analysis</span><span>Code review basics</span></div></div>
+        <div class="skill"><h3>Tools &amp; soft skills</h3><div class="chips"><span>MS Excel</span><span>MS Office</span><span>Teamwork</span><span>Adaptability</span><span>Analytical thinking</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project -->
+  <section class="alt" id="project">
+    <div class="wrap">
+      <h2>Project</h2>
+      <p class="sub">A full stack application built from requirements to testing.</p>
+      <div class="project">
+        <div>
+          <h3>Restaurant Management System</h3>
+          <p>Covers menu handling, order processing, billing and table reservations, with both the application logic and the database layer built by me.</p>
+          <div class="tags"><span>Java</span><span>HTML</span><span>CSS</span><span>SQL</span></div>
+        </div>
+        <ul>
+          <li>Analysed functional requirements and designed the flow for login, order processing, billing and reservation modules.</li>
+          <li>Wrote Java backend logic for order processing, bill calculation and table reservation management.</li>
+          <li>Built the HTML and CSS interface for menu browsing, order placement and reservation booking.</li>
+          <li>Designed the database schema and wrote SQL queries (joins, sub-queries) for customer records and order and billing transactions.</li>
+          <li>Added secure login and real-time updates, and checked each module with functional and regression testing before release.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Internship -->
+  <section id="experience">
+    <div class="wrap">
+      <h2>Internship</h2>
+      <div class="job" style="margin-top:28px">
+        <h3>Full Stack Development (Java)</h3>
+        <p class="meta">ReTech</p>
+        <p>Hands-on experience in Java-based full stack development across the front end (HTML/CSS, JavaScript, React) and back end (Java, SQL). Built a practical understanding of application architecture and the software development life cycle.</p>
+      </div>
+      <p style="margin-top:28px;color:var(--muted)">Certificate: Full Stack Development (Java)</p>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="alt" id="education">
+    <div class="wrap">
+      <h2>Education</h2>
+      <div class="timeline" style="margin-top:28px">
+        <div class="edu"><span class="yr">2022 – 2026</span><div><h3>B.Tech, Artificial Intelligence &amp; Data Science</h3><p>Panimalar Engineering College, Chennai City Campus</p></div></div>
+        <div class="edu"><span class="yr">2021 – 2022</span><div><h3>HSC</h3><p>Ebenezer Matriculation Higher Secondary School</p></div></div>
+        <div class="edu"><span class="yr">2019 – 2020</span><div><h3>SSLC</h3><p>Ebenezer Matriculation Higher Secondary School</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <h2>Let's work together</h2>
+          <p>I am open to entry-level Java and software developer roles. Send me an email or call, or take my resume with you.</p>
+          <a class="btn btn-primary" href="Kenneth_Birla_Resume.pdf" download="Kenneth_Birla_Resume.pdf">Download resume</a>
+        </div>
+        <ul class="contact-list">
+          <li><small>Email</small><a href="mailto:kerlinkerlin48@gmail.com">kerlinkerlin48@gmail.com</a></li>
+          <li><small>Phone</small><a href="tel:+919444141161">+91 94441 41161</a></li>
+          <li><small>Location</small>Chennai, Tamil Nadu – 603202</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Kenneth Birla J</div>
+</footer>
+
+<script>
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile menu
+  const btn = document.getElementById('menuBtn');
+  const nav = document.getElementById('nav');
+  btn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Highlight the nav link of the section in view
+  const links = [...nav.querySelectorAll('a')];
+  const sections = links.map(l => document.querySelector(l.getAttribute('href')));
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => s && observer.observe(s));
+</script>
+</body>
+</html>
